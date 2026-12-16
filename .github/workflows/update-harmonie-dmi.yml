@@ -1,12 +1,8 @@
 name: Mise à jour HARMONIE DMI (2 km, département 66)
 
 on:
-  schedule:
-    # Le calcul principal tourne toutes les 3 h sur le runner GitLab du VPS (projet alertes-meteo-group/harmonie-dmi-2km,
-    # servi par data.alertes-meteo.com/modeles/harmonie-dmi-2km). Ces passages GitHub alimentent la branche data lue par
-    # outils.alertes-meteo.com : à réduire ou retirer quand le site lira le VPS.
-    # Heures en UTC ; 4 passages par jour, sans déclencheur externe.
-    - cron: "25 2,8,14,20 * * *"
+  # Pas de planification : le calcul tourne toutes les 3 h sur le VPS3.1 (projet GitLab alertes-meteo-group/harmonie-dmi-2km,
+  # servi par data.alertes-meteo.com/modeles/harmonie-dmi-2km). Ce workflow reste en secours, à lancer à la main.
   workflow_dispatch:
     inputs:
       force:
